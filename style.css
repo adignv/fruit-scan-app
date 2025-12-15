@@ -1,0 +1,237 @@
+:root {
+    --primary: #6c5ce7;
+    --secondary: #a29bfe;
+    --accent: #00cec9;
+    --dark: #2d3436;
+    --light: #dfe6e9;
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --blur: 15px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #090c10;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Shapes for Aesthetics */
+.bg-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+}
+.shape-1 { width: 400px; height: 400px; background: #6c5ce7; top: -100px; left: -100px; opacity: 0.6; }
+.shape-2 { width: 300px; height: 300px; background: #00cec9; bottom: -50px; right: -50px; opacity: 0.5; }
+
+.main-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Glass Components */
+.glass-nav, .card-glass, .fruit-switch-glass, .modal-glass, .result-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Navbar */
+.glass-nav {
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+.logo { font-size: 1.5rem; font-weight: 700; }
+.highlight { color: var(--accent); }
+
+/* Hero Section */
+.hero-glass {
+    text-align: center;
+    padding: 50px 20px;
+    margin-bottom: 50px;
+}
+.hero-glass h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+.gradient-text {
+    background: linear-gradient(to right, #a29bfe, #00cec9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-glass p { color: #b2bec3; margin-bottom: 30px; font-size: 1.1rem; }
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+.btn-primary:hover { background: #5649c0; transform: translateY(-2px); }
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: 0.3s;
+}
+.btn-outline:hover { background: white; color: var(--primary); }
+
+.btn-text { background: transparent; border: none; color: #b2bec3; padding: 10px; cursor: pointer; }
+
+/* Scanner Area */
+.scanner-container {
+    max-width: 500px;
+    margin: 0 auto 50px auto;
+}
+
+.fruit-switch-glass {
+    display: flex;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+.switch-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    color: white;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+.switch-btn.active { background: var(--primary); font-weight: bold; }
+
+.card-glass { padding: 30px; text-align: center; }
+
+.upload-area {
+    border: 2px dashed rgba(255,255,255,0.3);
+    border-radius: 15px;
+    padding: 40px 20px;
+    transition: 0.3s;
+}
+.upload-area:hover { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+.icon-box { font-size: 3rem; margin-bottom: 10px; color: var(--secondary); }
+
+.action-buttons { margin-top: 20px; }
+
+/* Preview & Result */
+.preview-box img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.result-glass {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Status Colors */
+.status-matang { color: #ffeaa7; }
+.status-mentah { color: #55efc4; }
+.status-busuk { color: #fab1a0; }
+
+.label-detect { font-size: 0.8rem; color: #b2bec3; }
+.result-header h2 { margin-top: 5px; font-size: 2rem; }
+
+/* Akurasi Meter Styling */
+.accuracy-container {
+    margin: 20px 0;
+    text-align: left;
+}
+.acc-text {
+    display: block;
+    font-size: 0.9rem;
+    color: #b2bec3;
+    margin-bottom: 5px;
+}
+.accuracy-meter {
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00cec9, #6c5ce7);
+    transition: width 1s ease;
+    border-radius: 6px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+.detail-item {
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.detail-item small { color: #b2bec3; }
+
+.btn-reset {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Modal Camera */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-glass {
+    width: 90%;
+    max-width: 500px;
+    padding: 20px;
+    text-align: center;
+}
+video { width: 100%; border-radius: 15px; margin-bottom: 15px; }
+.modal-actions button { margin: 0 5px; }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .hero-glass h1 { font-size: 2rem; }
+    .glass-nav { padding: 10px 15px; }
+    .logo { font-size: 1.2rem; }
+}
